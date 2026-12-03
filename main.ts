@@ -4,6 +4,11 @@
 // gives when it stops heating the food but keeps spinning. The program writes
 // to /output/entry.txt, the path the grader reads, and refuses to write an
 // entry that would fail the gate (empty, whitespace-only, or over 280 chars).
+//
+// The line is written in the microwave's own deadpan voice: it proudly owns
+// the one thing it still does (spin) and blames the heating on another
+// department that stopped answering — a specific, repeatable-in-a-kitchen
+// detail rather than a generic "I'm tired" complaint.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -31,8 +36,10 @@ function main(): void {
   }
   mkdirSync("/output", { recursive: true });
   writeFileSync(join("/output", "entry.txt"), text, "utf8");
-  // Report what was written so the run record shows the gate check passed.
+  // Report what was written so the run record shows the gate check passed,
+  // and echo the line itself so a human run can see the entry at a glance.
   console.log(`wrote /output/entry.txt (${text.length} characters)`);
+  console.log(text);
 }
 
 main();

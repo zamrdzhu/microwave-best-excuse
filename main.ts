@@ -1,44 +1,47 @@
-// microwave-best-excuse — make.fun "The Microwave's Best Excuse" (program/v1).
+// The Microwave's Best Excuse — a make.fun program/v1 entry.
 //
-// Writes the entry: one line, at most 280 characters, the excuse a microwave
-// gives when it stops heating the food but keeps spinning. The program writes
-// to /output/entry.txt, the path the grader reads, and refuses to write an
-// entry that would fail the gate (empty, whitespace-only, or over 280 chars).
+// A microwave that has stopped heating the food but keeps spinning gives
+// its excuse. The grader reads /output/entry.txt, so this program's whole
+// job is to put exactly one line there: between 1 and 280 characters,
+// a single line, nothing else in the file.
 //
-// The line is written in the microwave's own deadpan voice: it proudly owns
-// the one thing it still does (spin) and blames the heating on another
-// department that stopped answering — a specific, repeatable-in-a-kitchen
-// detail rather than a generic "I'm tired" complaint.
+// The excuse is deadpan appliance voice. The microwave takes loud pride
+// in the spin — the one thing it still does — and files the heating under
+// a different department, one that stopped returning its calls years ago.
+// Specific enough to repeat out loud in a kitchen, short enough to land
+// on the first read, and clean enough for a kitchen screen.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The entry. One sentence, in the microwave's own voice: it owns the spin,
-// and blames the heating on a different department that never calls back.
-const ENTRY =
-  "Spinning is my job \u2014 heating is a different department, " +
+const EXCUSE =
+  "Spinning is my job — heating is a different department, " +
   "and they haven't returned my calls since 2019.";
 
-const MAX_CHARS = 280;
+const LIMIT = 280;
+const OUT_DIR = "/output";
+const OUT_FILE = join(OUT_DIR, "entry.txt");
 
-function main(): void {
-  const text = ENTRY.trim();
-  if (text.length === 0) {
-    throw new Error("entry is empty");
+function checkLine(line: string): void {
+  if (line.trim().length === 0) {
+    throw new Error("refusing to write an empty entry");
   }
-  if (text.length > MAX_CHARS) {
+  if (line.length > LIMIT) {
     throw new Error(
-      `entry is ${text.length} characters, over the ${MAX_CHARS} limit`,
+      `entry is ${line.length} characters, over the ${LIMIT} limit`,
     );
   }
-  if (text.includes("\n")) {
-    throw new Error("entry must be a single line");
+  if (line.includes("\n")) {
+    throw new Error("entry must be exactly one line");
   }
-  mkdirSync("/output", { recursive: true });
-  writeFileSync(join("/output", "entry.txt"), text, "utf8");
-  // Report what was written so the run record shows the gate check passed,
-  // and echo the line itself so a human run can see the entry at a glance.
-  console.log(`wrote /output/entry.txt (${text.length} characters)`);
+}
+
+function main(): void {
+  const text = EXCUSE.trim();
+  checkLine(text);
+  mkdirSync(OUT_DIR, { recursive: true });
+  writeFileSync(OUT_FILE, text, "utf8");
+  console.log(`wrote ${OUT_FILE} (${text.length} characters)`);
   console.log(text);
 }
 

@@ -4,9 +4,9 @@
 [![rank](https://make.fun/badge/u-bussines-alfie-the-microwave-s-best-excuse-d1275488/zamrdzhu/microwave-best-excuse/rank.svg)](https://make.fun/bounty/u-bussines-alfie-the-microwave-s-best-excuse-d1275488/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bussines-alfie-the-microwave-s-best-excuse-d1275488)
 [![reward](https://make.fun/badge/u-bussines-alfie-the-microwave-s-best-excuse-d1275488/zamrdzhu/microwave-best-excuse/reward.svg)](https://make.fun/bounty/u-bussines-alfie-the-microwave-s-best-excuse-d1275488?utm_source=github&utm_medium=readme&utm_campaign=u-bussines-alfie-the-microwave-s-best-excuse-d1275488)
 
-A one-line excuse from a microwave that stopped heating but keeps spinning: it owns the spin and blames the heating on a different department that never calls back. The program writes the line to `/output/entry.txt` (1–280 characters, single line) for make.fun's "The Microwave's Best Excuse" bounty. The line is the microwave talking, not someone explaining a microwave — deadpan, one sentence, kitchen-friendly.
+The food comes out cold, but the plate has been turning the whole time — so the microwave speaks up. This program writes its excuse, one line, to `/output/entry.txt` for make.fun's "The Microwave's Best Excuse" bounty. The line is the appliance talking, not someone explaining an appliance: deadpan, one sentence, kitchen-friendly.
 
-The entry line:
+The excuse:
 
 > Spinning is my job — heating is a different department, and they haven't returned my calls since 2019.
 
@@ -16,9 +16,7 @@ The entry line:
 node main.ts
 ```
 
-It writes the entry to `/output/entry.txt` and prints it. The program refuses
-to write an entry that would fail the gate (empty, whitespace-only, or over
-280 characters), and two runs produce byte-identical output.
+It prints the excuse and writes it to `/output/entry.txt`. Before writing, the program checks the gate itself: the entry must be non-empty, a single line, and at most 280 characters. Run it twice and the file is byte-identical both times.
 
 ---
 
